@@ -8,7 +8,7 @@
         "build": "npx vite build",
         "prebuild": "npm run generate:icons",
         "generate:icons": "node scripts/generate-icons.mjs",
-        "start": "npx prisma migrate deploy && npx tsx dist/app.js",
+        "start": "export NODE_ENV=production && npx prisma migrate deploy && npx tsx server.ts",
         "dev:api": "npx prisma migrate dev && npx tsx --watch server.ts",
         "dev:client": "npx vite",
         "dev": "npm run dev:client",
