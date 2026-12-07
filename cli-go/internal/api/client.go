@@ -17,7 +17,7 @@ import (
 // Client calls one Hemmelig instance.
 type Client struct {
 	// BaseURL is the instance URL without a trailing slash, for example
-	// https://hemmelig.app.
+	// https://hemmelig.example.com.
 	BaseURL string
 	// APIKey authenticates with `Authorization: Bearer <key>` when it is set.
 	APIKey string

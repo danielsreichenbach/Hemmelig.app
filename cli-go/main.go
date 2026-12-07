@@ -121,14 +121,14 @@ func (a *app) usage() string {
 	}
 	b.WriteString(`
 Global flags:
-  -u, --url <url>      Hemmelig instance URL (env HEMMELIG_URL, default https://hemmelig.app)
+  -u, --url <url>      Hemmelig instance URL (env HEMMELIG_URL, default https://hemmelig.example.com)
       --api-key <key>  API key (env HEMMELIG_API_KEY)
       --json           Print the result as JSON
   -h, --help           Show help
 
 Examples:
   hemmelig "db password: hunter2" -e 1h
-  hemmelig secrets get "https://hemmelig.app/s/<id>#<key>"
+  hemmelig secrets get "https://hemmelig.example.com/s/<id>#<key>"
   hemmelig login --url https://secrets.example.com
   hemmelig admin users list --json
 

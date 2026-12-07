@@ -154,7 +154,7 @@ func (t *tools) createSecret(ctx context.Context, _ *mcp.CallToolRequest, in cre
 }
 
 type readSecretIn struct {
-	Link     string `json:"link" jsonschema:"The secret link, for example https://hemmelig.app/s/<id>#<key>"`
+	Link     string `json:"link" jsonschema:"The secret link, for example https://hemmelig.example.com/s/<id>#<key>"`
 	Key      string `json:"key,omitempty" jsonschema:"Decryption key, when the link has none"`
 	Password string `json:"password,omitempty" jsonschema:"Password of a protected secret"`
 }

@@ -18,7 +18,7 @@ import (
 	"github.com/HemmeligOrg/hemmelig-cli/internal/service"
 )
 
-const defaultURL = "https://hemmelig.app"
+const defaultURL = "https://hemmelig.example.com"
 
 // Exit codes. The docs list them in docs/cli.md.
 const (

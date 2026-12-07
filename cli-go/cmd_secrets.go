@@ -122,8 +122,8 @@ type fileInfo struct {
 func (a *app) secretsGet(args []string) error {
 	fs := newFlagSet("hemmelig secrets get <link|id> [flags]",
 		"Open a secret, decrypt it locally and print it. Opening a secret uses one view, also when the key is wrong.",
-		`hemmelig secrets get "https://hemmelig.app/s/<id>#<key>"`,
-		`hemmelig secrets get https://hemmelig.app/s/<id> --password-prompt`,
+		`hemmelig secrets get "https://hemmelig.example.com/s/<id>#<key>"`,
+		`hemmelig secrets get https://hemmelig.example.com/s/<id> --password-prompt`,
 		`hemmelig secrets get <id> --key <key> --output-dir ./downloads`)
 	key := fs.String("key", "k", "", "key", "Decryption key, when the link has none")
 	password := fs.String("password", "p", "", "password", "Password of a protected secret")

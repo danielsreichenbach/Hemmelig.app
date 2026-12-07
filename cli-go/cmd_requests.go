@@ -143,7 +143,7 @@ func (a *app) requestsCancel(args []string) error {
 
 func (a *app) requestsOpen(args []string) error {
 	fs := newFlagSet("hemmelig requests open <link>", "Show the title and the description of a request link.",
-		`hemmelig requests open "https://hemmelig.app/request/<id>#token=<token>"`)
+		`hemmelig requests open "https://hemmelig.example.com/request/<id>#token=<token>"`)
 	if done, err := a.parse(fs, args); done || err != nil {
 		return err
 	}
@@ -169,7 +169,7 @@ func (a *app) requestsOpen(args []string) error {
 func (a *app) requestsSubmit(args []string) error {
 	fs := newFlagSet("hemmelig requests submit <link> [text|-] [flags]",
 		"Encrypt a secret locally and fill in a request link. Without text, the CLI reads stdin. Send the printed link back to the person who asked.",
-		`hemmelig requests submit "https://hemmelig.app/request/<id>#token=<token>" "the api key"`,
+		`hemmelig requests submit "https://hemmelig.example.com/request/<id>#token=<token>" "the api key"`,
 		`cat vpn.conf | hemmelig requests submit "<link>" --title "VPN config"`)
 	title := fs.String("title", "t", "", "title", "Title, encrypted like the secret")
 	if done, err := a.parse(fs, args); done || err != nil {
