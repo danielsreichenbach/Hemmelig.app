@@ -1,0 +1,3 @@
+#!/usr/bin/env sh
+# All quality gates must pass before a push. Skip with: git push --no-verify
+scripts/quality-gates.sh
