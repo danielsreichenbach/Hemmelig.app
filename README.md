@@ -1,4 +1,6 @@
 > **Note:** This fork is maintained and updated exclusively for use in my personal homelab. It is not a community project — contributions are welcome as issues or PRs, but development follows my own needs.
+>
+> This fork keeps Hemmelig alive for your homelab. The original project is archived, but here it's yours: you run it, you update it, and the images come from your own registry. Make it look like yours with your name, logo, and colors — even the icon on your phone's home screen. Everything is and will be kept secret exactly the same way as in the original.
 
 <div align="center">
   <img src="banner.svg" alt="hemmelig" />
