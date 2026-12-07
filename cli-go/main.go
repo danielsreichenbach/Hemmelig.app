@@ -10,7 +10,7 @@ import (
 	"os/signal"
 	"strings"
 
-	"github.com/HemmeligOrg/hemmelig-cli/internal/prompt"
+	"github.com/danielsreichenbach/Hemmelig.app/cli-go/internal/prompt"
 )
 
 const version = "1.2.0"

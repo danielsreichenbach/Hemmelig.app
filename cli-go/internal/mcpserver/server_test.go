@@ -11,8 +11,8 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/HemmeligOrg/hemmelig-cli/internal/api"
-	"github.com/HemmeligOrg/hemmelig-cli/internal/service"
+	"github.com/danielsreichenbach/Hemmelig.app/cli-go/internal/api"
+	"github.com/danielsreichenbach/Hemmelig.app/cli-go/internal/service"
 )
 
 const secretID = "0b6c1c9e-4f3a-4c4e-9d8e-2b1f3a4c5d6e"

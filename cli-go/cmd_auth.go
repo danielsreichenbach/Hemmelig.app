@@ -6,10 +6,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/HemmeligOrg/hemmelig-cli/internal/api"
-	"github.com/HemmeligOrg/hemmelig-cli/internal/config"
-	"github.com/HemmeligOrg/hemmelig-cli/internal/links"
-	"github.com/HemmeligOrg/hemmelig-cli/internal/service"
+	"github.com/danielsreichenbach/Hemmelig.app/cli-go/internal/api"
+	"github.com/danielsreichenbach/Hemmelig.app/cli-go/internal/config"
+	"github.com/danielsreichenbach/Hemmelig.app/cli-go/internal/links"
+	"github.com/danielsreichenbach/Hemmelig.app/cli-go/internal/service"
 )
 
 var configKeys = []string{"url", "api-key"}

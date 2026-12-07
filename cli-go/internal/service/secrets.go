@@ -12,9 +12,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/HemmeligOrg/hemmelig-cli/internal/api"
-	"github.com/HemmeligOrg/hemmelig-cli/internal/hcrypto"
-	"github.com/HemmeligOrg/hemmelig-cli/internal/links"
+	"github.com/danielsreichenbach/Hemmelig.app/cli-go/internal/api"
+	"github.com/danielsreichenbach/Hemmelig.app/cli-go/internal/hcrypto"
+	"github.com/danielsreichenbach/Hemmelig.app/cli-go/internal/links"
 )
 
 // FileInput is a file to attach to a new secret.

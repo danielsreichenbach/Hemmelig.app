@@ -13,9 +13,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/HemmeligOrg/hemmelig-cli/internal/api"
-	"github.com/HemmeligOrg/hemmelig-cli/internal/prompt"
-	"github.com/HemmeligOrg/hemmelig-cli/internal/service"
+	"github.com/danielsreichenbach/Hemmelig.app/cli-go/internal/api"
+	"github.com/danielsreichenbach/Hemmelig.app/cli-go/internal/prompt"
+	"github.com/danielsreichenbach/Hemmelig.app/cli-go/internal/service"
 )
 
 func TestFlagParsing(t *testing.T) {

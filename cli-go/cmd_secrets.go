@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/HemmeligOrg/hemmelig-cli/internal/htmltext"
-	"github.com/HemmeligOrg/hemmelig-cli/internal/service"
+	"github.com/danielsreichenbach/Hemmelig.app/cli-go/internal/htmltext"
+	"github.com/danielsreichenbach/Hemmelig.app/cli-go/internal/service"
 )
 
 func (a *app) secretsCommand(args []string) error {

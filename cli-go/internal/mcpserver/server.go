@@ -10,8 +10,8 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/HemmeligOrg/hemmelig-cli/internal/htmltext"
-	"github.com/HemmeligOrg/hemmelig-cli/internal/service"
+	"github.com/danielsreichenbach/Hemmelig.app/cli-go/internal/htmltext"
+	"github.com/danielsreichenbach/Hemmelig.app/cli-go/internal/service"
 )
 
 // UntrustedNotice goes with every secret that read_secret returns.

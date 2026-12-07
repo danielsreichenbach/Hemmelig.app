@@ -1,4 +1,4 @@
-module github.com/HemmeligOrg/hemmelig-cli
+module github.com/danielsreichenbach/Hemmelig.app/cli-go
 
 go 1.25.0
 

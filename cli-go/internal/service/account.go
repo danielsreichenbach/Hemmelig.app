@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/HemmeligOrg/hemmelig-cli/internal/api"
+	"github.com/danielsreichenbach/Hemmelig.app/cli-go/internal/api"
 )
 
 // ErrSessionRequired means that the action changes credentials. API keys

@@ -4,8 +4,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/HemmeligOrg/hemmelig-cli/internal/config"
-	"github.com/HemmeligOrg/hemmelig-cli/internal/service"
+	"github.com/danielsreichenbach/Hemmelig.app/cli-go/internal/config"
+	"github.com/danielsreichenbach/Hemmelig.app/cli-go/internal/service"
 )
 
 func (a *app) accountCommand(args []string) error {

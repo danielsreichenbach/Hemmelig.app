@@ -10,8 +10,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/HemmeligOrg/hemmelig-cli/internal/api"
-	"github.com/HemmeligOrg/hemmelig-cli/internal/links"
+	"github.com/danielsreichenbach/Hemmelig.app/cli-go/internal/api"
+	"github.com/danielsreichenbach/Hemmelig.app/cli-go/internal/links"
 )
 
 const testID = "0b6c1c9e-4f3a-4c4e-9d8e-2b1f3a4c5d6e"
