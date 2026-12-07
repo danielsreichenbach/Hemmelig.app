@@ -35,4 +35,4 @@ WARNING: You have not set config.betterAuthUrl!
 This is required for OAuth authentication and proper cookie handling.
 {{- end }}
 
-For more information, visit: https://github.com/HemmeligOrg/Hemmelig.app
+For more information, visit: https://github.com/danielsreichenbach/Hemmelig.app

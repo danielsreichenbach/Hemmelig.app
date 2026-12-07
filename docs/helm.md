@@ -27,18 +27,18 @@ helm install hemmelig ./helm/hemmelig \
 Each server release publishes the chart to GitHub Container Registry. The chart version matches the release, without the `v` prefix:
 
 ```bash
-helm install hemmelig oci://ghcr.io/hemmeligorg/charts/hemmelig \
-  --version 7.5.0 \
+helm install hemmelig oci://ghcr.io/danielsreichenbach/charts/hemmelig \
+  --version 7.7.0 \
   -f my-values.yaml
 ```
 
 To see the default values of a version:
 
 ```bash
-helm show values oci://ghcr.io/hemmeligorg/charts/hemmelig --version 7.5.0
+helm show values oci://ghcr.io/danielsreichenbach/charts/hemmelig --version 7.7.0
 ```
 
-Flux and other GitOps tools can use the same `oci://ghcr.io/hemmeligorg/charts` address as an OCI Helm repository.
+Flux and other GitOps tools can use the same `oci://ghcr.io/danielsreichenbach/charts` address as an OCI Helm repository.
 
 The chart keeps `image.tag: v7` by default, so it follows the latest v7 image. To run exactly the image of the chart version, set `image.tag: ""`.
 
@@ -104,21 +104,21 @@ resources:
 
 ### Common Values
 
-| Parameter                     | Description                                                                                                                  | Default                |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| `replicaCount`                | Number of replicas                                                                                                           | `1`                    |
-| `image.repository`            | Image repository                                                                                                             | `hemmeligapp/hemmelig` |
-| `image.tag`                   | Image tag                                                                                                                    | `v7`                   |
-| `service.type`                | Kubernetes service type                                                                                                      | `ClusterIP`            |
-| `service.port`                | Service port                                                                                                                 | `3000`                 |
-| `ingress.enabled`             | Enable ingress                                                                                                               | `false`                |
-| `persistence.data.enabled`    | Enable persistence for database                                                                                              | `true`                 |
-| `persistence.data.size`       | Database PVC size                                                                                                            | `1Gi`                  |
-| `persistence.uploads.enabled` | Enable persistence for uploads                                                                                               | `true`                 |
-| `persistence.uploads.size`    | Uploads PVC size                                                                                                             | `5Gi`                  |
-| `config.trustedProxies`       | IPs or CIDR ranges of the proxies in front of Hemmelig, for example the ingress controller. Sets `HEMMELIG_TRUSTED_PROXIES`. | `""`                   |
-| `env`                         | Extra environment variables                                                                                                  | `[]`                   |
-| `extraEnvFrom`                | Secrets or ConfigMaps to load as environment variables                                                                       | `[]`                   |
+| Parameter                     | Description                                                                                                                  | Default                               |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `replicaCount`                | Number of replicas                                                                                                           | `1`                                   |
+| `image.repository`            | Image repository                                                                                                             | `ghcr.io/danielsreichenbach/hemmelig` |
+| `image.tag`                   | Image tag                                                                                                                    | `v7`                                  |
+| `service.type`                | Kubernetes service type                                                                                                      | `ClusterIP`                           |
+| `service.port`                | Service port                                                                                                                 | `3000`                                |
+| `ingress.enabled`             | Enable ingress                                                                                                               | `false`                               |
+| `persistence.data.enabled`    | Enable persistence for database                                                                                              | `true`                                |
+| `persistence.data.size`       | Database PVC size                                                                                                            | `1Gi`                                 |
+| `persistence.uploads.enabled` | Enable persistence for uploads                                                                                               | `true`                                |
+| `persistence.uploads.size`    | Uploads PVC size                                                                                                             | `5Gi`                                 |
+| `config.trustedProxies`       | IPs or CIDR ranges of the proxies in front of Hemmelig, for example the ingress controller. Sets `HEMMELIG_TRUSTED_PROXIES`. | `""`                                  |
+| `env`                         | Extra environment variables                                                                                                  | `[]`                                  |
+| `extraEnvFrom`                | Secrets or ConfigMaps to load as environment variables                                                                       | `[]`                                  |
 
 ### Using Existing Secrets
 
@@ -220,7 +220,7 @@ ingress:
 
 ```bash
 # From the OCI registry
-helm upgrade hemmelig oci://ghcr.io/hemmeligorg/charts/hemmelig --version 7.5.0 -f my-values.yaml
+helm upgrade hemmelig oci://ghcr.io/danielsreichenbach/charts/hemmelig --version 7.7.0 -f my-values.yaml
 
 # From the local chart
 helm upgrade hemmelig ./helm/hemmelig -f my-values.yaml

@@ -107,7 +107,7 @@ HEMMELIG_ALLOWED_EMAIL_DOMAINS="company.com,partner.com"
 ```yaml
 services:
     hemmelig:
-        image: ghcr.io/hemmeligapp/hemmelig:v7
+        image: ghcr.io/danielsreichenbach/hemmelig:v7
         restart: unless-stopped
         ports:
             - '3000:3000'
@@ -189,7 +189,7 @@ spec:
         spec:
             containers:
                 - name: hemmelig
-                  image: hemmeligapp/hemmelig:v7
+                  image: ghcr.io/danielsreichenbach/hemmelig:v7
                   ports:
                       - containerPort: 3000
                   envFrom:

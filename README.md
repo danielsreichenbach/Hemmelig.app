@@ -56,7 +56,7 @@ podman run -d \
   -e DATABASE_URL="file:/app/database/hemmelig.db" \
   -e BETTER_AUTH_SECRET="$(openssl rand -base64 32)" \
   -e BETTER_AUTH_URL="https://your-domain.com" \
-  ghcr.io/hemmeligapp/hemmelig:v7
+  ghcr.io/danielsreichenbach/hemmelig:v7
 ```
 
 ### Podman Compose

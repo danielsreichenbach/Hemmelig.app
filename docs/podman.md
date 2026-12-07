@@ -24,7 +24,7 @@ podman run -d \
   -e DATABASE_URL="file:/app/database/hemmelig.db" \
   -e BETTER_AUTH_SECRET="your-secret-key-min-32-chars" \
   -e BETTER_AUTH_URL="https://your-domain.com" \
-  ghcr.io/hemmeligapp/hemmelig:v7
+  ghcr.io/danielsreichenbach/hemmelig:v7
 ```
 
 ## Podman Compose
@@ -50,7 +50,7 @@ The included `podman-compose.yml` uses SQLite:
 ```yaml
 services:
     hemmelig:
-        image: ghcr.io/hemmeligapp/hemmelig:v7
+        image: ghcr.io/danielsreichenbach/hemmelig:v7
         container_name: hemmelig
         restart: unless-stopped
         volumes:
@@ -123,7 +123,7 @@ podman run -d \
   -e BETTER_AUTH_SECRET="$(openssl rand -base64 32)" \
   -e BETTER_AUTH_URL=https://secrets.example.com \
   -p 3000:3000 \
-  ghcr.io/hemmeligapp/hemmelig:v7
+  ghcr.io/danielsreichenbach/hemmelig:v7
 ```
 
 With Kubernetes:
@@ -131,7 +131,7 @@ With Kubernetes:
 ```yaml
 containers:
     - name: hemmelig
-      image: ghcr.io/hemmeligapp/hemmelig:v7
+      image: ghcr.io/danielsreichenbach/hemmelig:v7
       securityContext:
           readOnlyRootFilesystem: true
       volumeMounts:
@@ -312,7 +312,7 @@ curl http://localhost:3000/api/health/ready
 
 ```bash
 # Pull latest image
-podman pull ghcr.io/hemmeligapp/hemmelig:v7
+podman pull ghcr.io/danielsreichenbach/hemmelig:v7
 
 # Recreate container
 podman compose down
