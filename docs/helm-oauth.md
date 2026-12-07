@@ -11,49 +11,49 @@ The example below contains all providers supported by the Helm Chart:
 ```yaml
 # values.yaml
 config:
-  betterAuthSecret: "your-auth-secret-here"
-  betterAuthUrl: "https://secrets.example.com"
-  baseUrl: "https://secrets.example.com"  # Required for OAuth callbacks
+    betterAuthSecret: 'your-auth-secret-here'
+    betterAuthUrl: 'https://secrets.example.com'
+    baseUrl: 'https://secrets.example.com' # Required for OAuth callbacks
 
 oauth:
-  github:
-    enabled: true
-    clientId: "your-github-client-id"
-    clientSecret: "your-github-client-secret"
-  
-  google:
-    enabled: true
-    clientId: "your-google-client-id"
-    clientSecret: "your-google-client-secret"
-  
-  microsoft:
-    enabled: true
-    clientId: "your-microsoft-client-id"
-    clientSecret: "your-microsoft-client-secret"
-    tenantId: "your-tenant-id"  # Optional
-  
-  discord:
-    enabled: true
-    clientId: "your-discord-client-id"
-    clientSecret: "your-discord-client-secret"
-  
-  gitlab:
-    enabled: true
-    clientId: "your-gitlab-client-id"
-    clientSecret: "your-gitlab-client-secret"
-    issuer: "https://gitlab.example.com"  # Optional, for self-hosted GitLab
-  
-  apple:
-    enabled: true
-    clientId: "your-apple-client-id"
-    clientSecret: "your-apple-client-secret"
-  
-  twitter:
-    enabled: true
-    clientId: "your-twitter-client-id"
-    clientSecret: "your-twitter-client-secret"
-  
-  generic: '[{"providerId":"authentik","discoveryUrl":"https://auth.example.com/.well-known/openid-configuration","clientId":"client-id","clientSecret":"secret","scopes":["openid","profile","email"]}]'
+    github:
+        enabled: true
+        clientId: 'your-github-client-id'
+        clientSecret: 'your-github-client-secret'
+
+    google:
+        enabled: true
+        clientId: 'your-google-client-id'
+        clientSecret: 'your-google-client-secret'
+
+    microsoft:
+        enabled: true
+        clientId: 'your-microsoft-client-id'
+        clientSecret: 'your-microsoft-client-secret'
+        tenantId: 'your-tenant-id' # Optional
+
+    discord:
+        enabled: true
+        clientId: 'your-discord-client-id'
+        clientSecret: 'your-discord-client-secret'
+
+    gitlab:
+        enabled: true
+        clientId: 'your-gitlab-client-id'
+        clientSecret: 'your-gitlab-client-secret'
+        issuer: 'https://gitlab.example.com' # Optional, for self-hosted GitLab
+
+    apple:
+        enabled: true
+        clientId: 'your-apple-client-id'
+        clientSecret: 'your-apple-client-secret'
+
+    twitter:
+        enabled: true
+        clientId: 'your-twitter-client-id'
+        clientSecret: 'your-twitter-client-secret'
+
+    generic: '[{"providerId":"authentik","discoveryUrl":"https://auth.example.com/.well-known/openid-configuration","clientId":"client-id","clientSecret":"secret","scopes":["openid","profile","email"]}]'
 ```
 
 ## Using Existing Secret
@@ -63,24 +63,24 @@ and enable your desired providers:
 
 ```yaml
 # values.yaml
-existingSecret: "hemmelig-secrets"
+existingSecret: 'hemmelig-secrets'
 
 oauth:
-  github:
-    enabled: true
-  google:
-    enabled: true
-  microsoft:
-    enabled: true
-  discord:
-    enabled: true
-  gitlab:
-    enabled: true
-  apple:
-    enabled: true
-  twitter:
-    enabled: true
-  generic: '[{"providerId":"authentik","discoveryUrl":"https://auth.example.com/.well-known/openid-configuration","clientId":"client-id","clientSecret":"secret","scopes":["openid","profile","email"]}]'
+    github:
+        enabled: true
+    google:
+        enabled: true
+    microsoft:
+        enabled: true
+    discord:
+        enabled: true
+    gitlab:
+        enabled: true
+    apple:
+        enabled: true
+    twitter:
+        enabled: true
+    generic: '[{"providerId":"authentik","discoveryUrl":"https://auth.example.com/.well-known/openid-configuration","clientId":"client-id","clientSecret":"secret","scopes":["openid","profile","email"]}]'
 ```
 
 Your referenced secret should contain the relevant keys for the providers enabled:
@@ -123,7 +123,7 @@ stringData:
 ## Notes
 
 - All `HEMMELIG_AUTH_*` variables require both `_ID` and `_SECRET`
-to enable a provider, except the "Generic" type.
+  to enable a provider, except the "Generic" type.
 
 If you enable a provider and not include the required environment variables for it,
 the pod will fail to start with CreateContainerConfigError, with an event
@@ -134,8 +134,8 @@ Error: couldn't find key HEMMELIG_AUTH_<missing_env> in Secret default/hemmelig
 ```
 
 - All OAuth environment variables will be automatically injected into
-the deployment, sourced either from the chart-generated secret
-or your existing secret.
+  the deployment, sourced either from the chart-generated secret
+  or your existing secret.
 
 - If the `existingSecret` value is provided, the `clientId`, `clientSecret`, etc.
-values are ignored from the `values.yaml`
+  values are ignored from the `values.yaml`

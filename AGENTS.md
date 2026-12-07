@@ -15,27 +15,27 @@ This is the core security model. Every change must preserve it:
 
 ### Encryption Details
 
-| Component          | Value                                                    |
-| ------------------ | -------------------------------------------------------- |
-| Algorithm          | AES-256-GCM                                              |
-| Key Derivation     | PBKDF2 + SHA-256, 1,300,000 iterations                   |
-| IV                 | 96-bit random per encryption                             |
-| Salt               | 32-char random string per secret (stored server-side)    |
-| Implementation     | `src/lib/crypto.ts`                                      |
+| Component      | Value                                                 |
+| -------------- | ----------------------------------------------------- |
+| Algorithm      | AES-256-GCM                                           |
+| Key Derivation | PBKDF2 + SHA-256, 1,300,000 iterations                |
+| IV             | 96-bit random per encryption                          |
+| Salt           | 32-char random string per secret (stored server-side) |
+| Implementation | `src/lib/crypto.ts`                                   |
 
 ## Technology Stack
 
-| Layer         | Tech                           |
-| ------------- | ------------------------------ |
-| Runtime       | Node.js 25                     |
-| Frontend      | React 19 + Vite + TypeScript   |
-| Backend       | Hono (RPC mode)                |
-| Database      | SQLite + Prisma ORM            |
-| Styling       | Tailwind CSS v4                |
-| State         | Zustand                        |
-| Auth          | better-auth (session + 2FA)    |
-| i18n          | react-i18next                  |
-| Monitoring    | prom-client                    |
+| Layer      | Tech                         |
+| ---------- | ---------------------------- |
+| Runtime    | Node.js 25                   |
+| Frontend   | React 19 + Vite + TypeScript |
+| Backend    | Hono (RPC mode)              |
+| Database   | SQLite + Prisma ORM          |
+| Styling    | Tailwind CSS v4              |
+| State      | Zustand                      |
+| Auth       | better-auth (session + 2FA)  |
+| i18n       | react-i18next                |
+| Monitoring | prom-client                  |
 
 ## Project Structure
 
@@ -163,13 +163,13 @@ Use semantic CSS variables from `src/index.css` `@theme` block. Never hardcode c
 
 ```tsx
 // GOOD
-className="bg-surface text-fg border border-line rounded-md"
+className = 'bg-surface text-fg border border-line rounded-md';
 
 // BAD — manual dark variant over a token that already handles it
-className="bg-white dark:bg-dark-800 text-gray-900 dark:text-white"
+className = 'bg-white dark:bg-dark-800 text-gray-900 dark:text-white';
 
 // BAD — arbitrary value when a token exists
-className="bg-[#14181d]"
+className = 'bg-[#14181d]';
 ```
 
 **Color tokens:** `canvas` (page bg), `surface` (panels/inputs), `raised` (hover/active/inline-code), `line-faint/soft/line/strong` (borders), `fg/fg-2/fg-3` (text levels), `muted/faint` (labels/hints), `accent/on-accent` (primary actions), `danger/on-danger` (destructive), `warn` (notices).
@@ -181,7 +181,10 @@ className="bg-[#14181d]"
 ```typescript
 // src/store/exampleStore.ts
 import { create } from 'zustand';
-interface ExampleState { data: string; setData: (d: string) => void; }
+interface ExampleState {
+    data: string;
+    setData: (d: string) => void;
+}
 export const useExampleStore = create<ExampleState>((set) => ({
     data: '',
     setData: (data) => set({ data }),

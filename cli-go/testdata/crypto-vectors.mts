@@ -51,10 +51,20 @@ const fromHex = (value: string): Uint8Array => {
 async function generate(): Promise<Vectors> {
     const key = crypto.generateEncryptionKey();
     const salt = crypto.generateSalt();
-    const texts = ['Hello, Hemmelig!', '', 'Unicode: æøå ÆØÅ 秘密 🔐', '<p>line one</p><p>line two</p>'];
+    const texts = [
+        'Hello, Hemmelig!',
+        '',
+        'Unicode: æøå ÆØÅ 秘密 🔐',
+        '<p>line one</p><p>line two</p>',
+    ];
     const text: TextVector[] = [];
     for (const plaintext of texts) {
-        text.push({ key, salt, plaintext, ciphertextHex: toHex(await crypto.encrypt(plaintext, key, salt)) });
+        text.push({
+            key,
+            salt,
+            plaintext,
+            ciphertextHex: toHex(await crypto.encrypt(plaintext, key, salt)),
+        });
     }
 
     // A password is also a valid key: the web app uses it as the key.
@@ -91,7 +101,11 @@ async function verify(path: string): Promise<void> {
     let checked = 0;
 
     for (const vector of vectors.text) {
-        const plaintext = await crypto.decrypt(fromHex(vector.ciphertextHex), vector.key, vector.salt);
+        const plaintext = await crypto.decrypt(
+            fromHex(vector.ciphertextHex),
+            vector.key,
+            vector.salt
+        );
         if (plaintext !== vector.plaintext) {
             throw new Error(`Text mismatch: expected ${JSON.stringify(vector.plaintext)}`);
         }
@@ -99,7 +113,11 @@ async function verify(path: string): Promise<void> {
     }
 
     for (const vector of vectors.files) {
-        const plaintext = await crypto.decryptFile(fromHex(vector.ciphertextHex), vector.key, vector.salt);
+        const plaintext = await crypto.decryptFile(
+            fromHex(vector.ciphertextHex),
+            vector.key,
+            vector.salt
+        );
         if (toHex(plaintext) !== vector.plaintextHex) {
             throw new Error('File mismatch');
         }

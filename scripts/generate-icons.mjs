@@ -6,10 +6,10 @@
  *
  * Run via `npm run generate:icons` (also hooked into `prebuild`).
  */
-import sharp from 'sharp';
-import { writeFileSync, mkdirSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
@@ -59,7 +59,9 @@ function createIco(images) {
 /** Generate public/favicon.ico (16, 32, 48px). */
 async function generateFavicon() {
     const sizes = [16, 32, 48];
-    const images = await Promise.all(sizes.map(async (size) => ({ size, buffer: await rasterize(size) })));
+    const images = await Promise.all(
+        sizes.map(async (size) => ({ size, buffer: await rasterize(size) }))
+    );
     writeFileSync(join(publicDir, 'favicon.ico'), createIco(images));
     console.log(`  favicon.ico (${sizes.join(', ')}px)`);
 }
@@ -96,7 +98,12 @@ async function generateMaskableIcon() {
     const safeZone = Math.floor(size * 0.8);
     const logo = await rasterize(safeZone);
     const buffer = await sharp({
-        create: { width: size, height: size, channels: 4, background: { r: 255, g: 255, b: 255, alpha: 1 } },
+        create: {
+            width: size,
+            height: size,
+            channels: 4,
+            background: { r: 255, g: 255, b: 255, alpha: 1 },
+        },
     })
         .composite([{ input: logo, gravity: 'center' }])
         .png()

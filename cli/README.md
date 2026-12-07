@@ -64,7 +64,7 @@ hemmelig "internal secret" -u https://secrets.company.com
 | `-v, --views <number>`  | Max views (1-9999, default: 1)                         |
 | `-b, --burnable`        | Burn after first view (default)                        |
 | `--no-burnable`         | Don't burn until all views used                        |
-| `-u, --url <url>`       | Base URL (default: https://secrets.example.com)               |
+| `-u, --url <url>`       | Base URL (default: https://secrets.example.com)        |
 | `-h, --help`            | Show help                                              |
 | `--version`             | Show version                                           |
 
@@ -94,14 +94,14 @@ Creates an encrypted secret on a Hemmelig server.
 
 **Options:**
 
-| Property    | Type            | Default                  | Description                   |
-| ----------- | --------------- | ------------------------ | ----------------------------- |
-| `secret`    | `string`        | required                 | The secret content to encrypt |
-| `title`     | `string`        | -                        | Optional title                |
-| `password`  | `string`        | -                        | Password protection           |
-| `expiresIn` | `ExpirationKey` | `'1d'`                   | Expiration time               |
-| `views`     | `number`        | `1`                      | Max views (1-9999)            |
-| `burnable`  | `boolean`       | `true`                   | Burn on first view            |
+| Property    | Type            | Default                         | Description                   |
+| ----------- | --------------- | ------------------------------- | ----------------------------- |
+| `secret`    | `string`        | required                        | The secret content to encrypt |
+| `title`     | `string`        | -                               | Optional title                |
+| `password`  | `string`        | -                               | Password protection           |
+| `expiresIn` | `ExpirationKey` | `'1d'`                          | Expiration time               |
+| `views`     | `number`        | `1`                             | Max views (1-9999)            |
+| `burnable`  | `boolean`       | `true`                          | Burn on first view            |
 | `baseUrl`   | `string`        | `'https://secrets.example.com'` | Server URL                    |
 
 **Returns:**
