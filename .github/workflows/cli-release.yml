@@ -14,10 +14,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     name: Build CLI
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       matrix:
         include:
@@ -39,12 +44,16 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Setup Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
           go-version: '1.25.x'
+          # Release builds must not read from a cache a previous run could poison.
+          cache: false
 
       - name: Build binary
         working-directory: cli-go
@@ -61,7 +70,7 @@ jobs:
           sha256sum hemmelig-${{ matrix.suffix }} > hemmelig-${{ matrix.suffix }}.sha256
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: hemmelig-${{ matrix.suffix }}
           path: |
@@ -72,11 +81,12 @@ jobs:
     name: Create Release
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
       - name: Download all artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           path: artifacts
 
@@ -89,82 +99,85 @@ jobs:
       - name: Generate checksums file
         working-directory: release
         run: |
-          cat *.sha256 > checksums.txt
+          cat ./*.sha256 > checksums.txt
           cat checksums.txt
 
       - name: Get version
         id: version
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "version=${{ inputs.version }}" >> $GITHUB_OUTPUT
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "version=$INPUT_VERSION" >> "$GITHUB_OUTPUT"
           else
-            echo "version=${GITHUB_REF#refs/tags/cli-v}" >> $GITHUB_OUTPUT
+            echo "version=${GITHUB_REF#refs/tags/cli-v}" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Create Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: cli-v${{ steps.version.outputs.version }}
-          name: Hemmelig CLI v${{ steps.version.outputs.version }}
-          draft: false
-          prerelease: false
-          files: |
-            release/hemmelig-*
-            release/checksums.txt
-          body: |
-            ## Hemmelig CLI v${{ steps.version.outputs.version }}
-
-            Create encrypted, self-destructing secrets from the command line.
-
-            ### Installation
-
-            #### Linux (amd64)
-            ```bash
-            curl -L https://${{ github.server_url }}/${{ github.repository }}/releases/download/cli-v${{ steps.version.outputs.version }}/hemmelig-linux-amd64 -o hemmelig
-            chmod +x hemmelig
-            sudo mv hemmelig /usr/local/bin/
-            ```
-
-            #### Linux (arm64)
-            ```bash
-            curl -L https://${{ github.server_url }}/${{ github.repository }}/releases/download/cli-v${{ steps.version.outputs.version }}/hemmelig-linux-arm64 -o hemmelig
-            chmod +x hemmelig
-            sudo mv hemmelig /usr/local/bin/
-            ```
-
-            #### macOS (Apple Silicon)
-            ```bash
-            curl -L https://${{ github.server_url }}/${{ github.repository }}/releases/download/cli-v${{ steps.version.outputs.version }}/hemmelig-darwin-arm64 -o hemmelig
-            chmod +x hemmelig
-            sudo mv hemmelig /usr/local/bin/
-            ```
-
-            #### macOS (Intel)
-            ```bash
-            curl -L https://${{ github.server_url }}/${{ github.repository }}/releases/download/cli-v${{ steps.version.outputs.version }}/hemmelig-darwin-amd64 -o hemmelig
-            chmod +x hemmelig
-            sudo mv hemmelig /usr/local/bin/
-            ```
-
-            #### Windows
-            Download `hemmelig-windows-amd64.exe` and add it to your PATH.
-
-            ### Verify Download
-
-            ```bash
-            # Download checksums
-            curl -L https://${{ github.server_url }}/${{ github.repository }}/releases/download/cli-v${{ steps.version.outputs.version }}/checksums.txt -o checksums.txt
-
-            # Verify (Linux/macOS)
-            sha256sum -c checksums.txt --ignore-missing
-            ```
-
-            ### Usage
-
-            ```bash
-            hemmelig "my secret message"
-            hemmelig "my secret" -t "Title" -e 7d -v 3
-            cat file.txt | hemmelig
-            ```
-
-            See the [CLI documentation](https://${{ github.server_url }}/${{ github.repository }}/blob/main/docs/cli.md) for more options.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+          SERVER_URL: ${{ github.server_url }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          {
+            echo "## Hemmelig CLI v$VERSION"
+            echo ""
+            echo "Create encrypted, self-destructing secrets from the command line."
+            echo ""
+            echo "### Installation"
+            echo ""
+            echo "#### Linux (amd64)"
+            echo '```bash'
+            echo "curl -L $SERVER_URL/$REPOSITORY/releases/download/cli-v$VERSION/hemmelig-linux-amd64 -o hemmelig"
+            echo "chmod +x hemmelig"
+            echo "sudo mv hemmelig /usr/local/bin/"
+            echo '```'
+            echo ""
+            echo "#### Linux (arm64)"
+            echo '```bash'
+            echo "curl -L $SERVER_URL/$REPOSITORY/releases/download/cli-v$VERSION/hemmelig-linux-arm64 -o hemmelig"
+            echo "chmod +x hemmelig"
+            echo "sudo mv hemmelig /usr/local/bin/"
+            echo '```'
+            echo ""
+            echo "#### macOS (Apple Silicon)"
+            echo '```bash'
+            echo "curl -L $SERVER_URL/$REPOSITORY/releases/download/cli-v$VERSION/hemmelig-darwin-arm64 -o hemmelig"
+            echo "chmod +x hemmelig"
+            echo "sudo mv hemmelig /usr/local/bin/"
+            echo '```'
+            echo ""
+            echo "#### macOS (Intel)"
+            echo '```bash'
+            echo "curl -L $SERVER_URL/$REPOSITORY/releases/download/cli-v$VERSION/hemmelig-darwin-amd64 -o hemmelig"
+            echo "chmod +x hemmelig"
+            echo "sudo mv hemmelig /usr/local/bin/"
+            echo '```'
+            echo ""
+            echo "#### Windows"
+            echo "Download \`hemmelig-windows-amd64.exe\` and add it to your PATH."
+            echo ""
+            echo "### Verify Download"
+            echo '```bash'
+            echo "# Download checksums"
+            echo "curl -L $SERVER_URL/$REPOSITORY/releases/download/cli-v$VERSION/checksums.txt -o checksums.txt"
+            echo ""
+            echo "# Verify (Linux/macOS)"
+            echo "sha256sum -c checksums.txt --ignore-missing"
+            echo '```'
+            echo ""
+            echo "### Usage"
+            echo ""
+            echo '```bash'
+            echo 'hemmelig "my secret message"'
+            echo 'hemmelig "my secret" -t "Title" -e 7d -v 3'
+            echo 'cat file.txt | hemmelig'
+            echo '```'
+            echo ""
+            echo "See the [CLI documentation]($SERVER_URL/$REPOSITORY/blob/main/docs/cli.md) for more options."
+          } > release-body.md
+          gh release create "cli-v$VERSION" release/hemmelig-* release/checksums.txt \
+            --title "Hemmelig CLI v$VERSION" \
+            --notes-file release-body.md

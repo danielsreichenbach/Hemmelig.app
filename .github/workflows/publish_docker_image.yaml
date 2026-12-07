@@ -8,27 +8,34 @@ on:
                 description: 'Release tag to publish, for example v7.7.0'
                 required: true
                 type: string
-permissions:
-    contents: read
-    packages: write
+permissions: {}
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: false
 jobs:
     push_to_registry:
         name: Push Docker image to GHCR
         runs-on: ubuntu-latest
+        timeout-minutes: 30
+        permissions:
+            contents: read
+            packages: write
         env:
             TAG: ${{ github.event.release.tag_name || inputs.tag }}
         steps:
             - name: Check out the repo
-              uses: actions/checkout@v6
+              uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
 
             - name: Set up QEMU
-              uses: docker/setup-qemu-action@v4
+              uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4
 
             - name: Setup Docker buildx
-              uses: docker/setup-buildx-action@v4
+              uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
 
             - name: Log in to GHCR
-              uses: docker/login-action@v4
+              uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
               with:
                   registry: ghcr.io
                   username: ${{ github.actor }}
@@ -36,20 +43,22 @@ jobs:
 
             - name: Get short SHA
               id: short_sha
-              run: echo "sha=$(echo ${{ github.sha }} | cut -c1-7)" >> $GITHUB_OUTPUT
+              env:
+                  COMMIT_SHA: ${{ github.sha }}
+              run: echo "sha=$(echo "$COMMIT_SHA" | cut -c1-7)" >> "$GITHUB_OUTPUT"
 
             - name: Get major version
               id: major_version
               run: |
-                  echo "version=$(echo "$TAG" | cut -d'.' -f1)" >> $GITHUB_OUTPUT
+                  echo "version=$(echo "$TAG" | cut -d'.' -f1)" >> "$GITHUB_OUTPUT"
 
             - name: Get minor version
               id: minor_version
               run: |
-                  echo "version=$(echo "$TAG" | cut -d'.' -f1,2)" >> $GITHUB_OUTPUT
+                  echo "version=$(echo "$TAG" | cut -d'.' -f1,2)" >> "$GITHUB_OUTPUT"
 
             - name: Build and push multi-arch image
-              uses: docker/build-push-action@v7
+              uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
               with:
                   context: .
                   platforms: linux/amd64,linux/arm64
@@ -61,5 +70,6 @@ jobs:
                   build-args: |
                       GIT_SHA=${{ steps.short_sha.outputs.sha }}
                       GIT_TAG=${{ env.TAG }}
-                  cache-from: type=gha
-                  cache-to: type=gha,mode=max
+                  # No cache-from: release images must not be built from a cache
+                  # entry an earlier run could have poisoned. cache-to without
+                  # cache-from would only feed future unsafe reads, so it is gone too.

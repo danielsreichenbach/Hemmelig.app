@@ -4,23 +4,32 @@ on:
     release:
         types: [created]
 
+permissions: {}
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: false
+
 jobs:
     update-release-notes:
         name: Update Release with Commit Notes
         runs-on: ubuntu-latest
+        timeout-minutes: 10
         permissions:
             contents: write
         steps:
             - name: Check out the repo
-              uses: actions/checkout@v6
+              uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
               with:
                   fetch-depth: 0
+                  persist-credentials: false
 
             - name: Get previous tag
               id: prev_tag
+              env:
+                  CURRENT_TAG: ${{ github.event.release.tag_name }}
               run: |
                   # Get all tags sorted by version, exclude the current tag, take the first result
-                  CURRENT_TAG="${{ github.event.release.tag_name }}"
                   PREV_TAG=$(git tag --sort=-version:refname | grep -v "^${CURRENT_TAG}$" | head -n 1)
 
                   if [ -z "$PREV_TAG" ]; then
@@ -30,17 +39,16 @@ jobs:
                   fi
 
                   echo "Previous tag/commit: $PREV_TAG"
-                  echo "tag=$PREV_TAG" >> $GITHUB_OUTPUT
+                  echo "tag=$PREV_TAG" >> "$GITHUB_OUTPUT"
 
             - name: Generate commit list
               id: commits
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  REPO_URL: https://github.com/${{ github.repository }}
+                  CURRENT_TAG: ${{ github.event.release.tag_name }}
+                  PREV_TAG: ${{ steps.prev_tag.outputs.tag }}
               run: |
-                  REPO_URL="https://github.com/${{ github.repository }}"
-                  CURRENT_TAG="${{ github.event.release.tag_name }}"
-                  PREV_TAG="${{ steps.prev_tag.outputs.tag }}"
-
                   # Always use range format - PREV_TAG is guaranteed to be set (either previous tag or initial commit)
                   RANGE="${PREV_TAG}..${CURRENT_TAG}"
 
@@ -53,7 +61,7 @@ jobs:
                     [ -z "$SHA" ] && continue
 
                     # Try to get GitHub username from commit API
-                    USERNAME=$(gh api "repos/${{ github.repository }}/commits/${SHA}" --jq '.author.login' 2>/dev/null || echo "")
+                    USERNAME=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}" --jq '.author.login' 2>/dev/null || echo "")
 
                     if [ -n "$USERNAME" ]; then
                       AUTHOR_INFO="@${USERNAME}"
@@ -77,18 +85,22 @@ jobs:
                     echo "list<<EOF"
                     echo "$COMMITS"
                     echo "EOF"
-                  } >> $GITHUB_OUTPUT
+                  } >> "$GITHUB_OUTPUT"
 
             - name: Update Release Notes
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  COMMIT_LIST: ${{ steps.commits.outputs.list }}
+                  PREV_TAG: ${{ steps.prev_tag.outputs.tag }}
+                  CURRENT_TAG: ${{ github.event.release.tag_name }}
+                  REPO_URL: https://github.com/${{ github.repository }}
               run: |
                   # Write body to a file to avoid ARG_MAX limits with large commit lists
                   {
                       echo "## What's Changed"
                       echo ""
-                      echo "${{ steps.commits.outputs.list }}"
+                      echo "$COMMIT_LIST"
                       echo ""
-                      echo "**Full Changelog**: https://github.com/${{ github.repository }}/compare/${{ steps.prev_tag.outputs.tag }}...${{ github.event.release.tag_name }}"
+                      echo "**Full Changelog**: ${REPO_URL}/compare/${PREV_TAG}...${CURRENT_TAG}"
                   } > release-notes.md
-                  gh release edit "${{ github.event.release.tag_name }}" --notes-file release-notes.md
+                  gh release edit "$CURRENT_TAG" --notes-file release-notes.md

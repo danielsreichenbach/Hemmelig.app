@@ -4,19 +4,26 @@ on:
         # https://crontab.guru/daily
         - cron: '0 0 * * *'
     pull_request:
-permissions:
-    contents: read
-    security-events: write
+permissions: {}
+concurrency:
+    group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+    cancel-in-progress: true
 jobs:
     scan_repository:
         name: Scan the repository
         runs-on: ubuntu-latest
+        timeout-minutes: 15
+        permissions:
+            contents: read
+            security-events: write
         steps:
             - name: Checkout code
-              uses: actions/checkout@v4
+              uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+              with:
+                  persist-credentials: false
 
             - name: Run Trivy vulnerability scanner in repo mode
-              uses: aquasecurity/trivy-action@0.35.0
+              uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
               with:
                   scan-type: 'fs'
                   ignore-unfixed: true
@@ -25,22 +32,30 @@ jobs:
                   severity: 'CRITICAL'
 
             - name: Upload Trivy scan results to GitHub Security tab
-              uses: github/codeql-action/upload-sarif@v4
+              uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4
               with:
                   sarif_file: 'trivy-results.sarif'
 
     scan_vulnerabilities:
         name: Scan the docker image
         runs-on: ubuntu-latest
+        timeout-minutes: 30
+        permissions:
+            contents: read
+            security-events: write
         steps:
             - name: Checkout code
-              uses: actions/checkout@v4
+              uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+              with:
+                  persist-credentials: false
             - name: Build an image from Dockerfile
+              env:
+                  IMAGE: ghcr.io/${{ github.repository_owner }}/hemmelig:${{ github.sha }}
               run: |
-                  docker build -t ghcr.io/${{ github.repository_owner }}/hemmelig:${{ github.sha }} .
+                  docker build -t "$IMAGE" .
 
             - name: Run Trivy vulnerability scanner
-              uses: aquasecurity/trivy-action@0.35.0
+              uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
               with:
                   image-ref: 'ghcr.io/${{ github.repository_owner }}/hemmelig:${{ github.sha }}'
                   ignore-unfixed: true
@@ -49,7 +64,7 @@ jobs:
                   severity: 'CRITICAL'
 
             - name: Upload Trivy scan results to GitHub Security tab
-              uses: github/codeql-action/upload-sarif@v4
+              uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4
               if: always()
               with:
                   sarif_file: 'trivy-results.sarif'
